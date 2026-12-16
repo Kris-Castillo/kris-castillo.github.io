@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}</script>
-  <script src="script.js?v=12" defer></script>
+  <script src="script.js?v=13" defer></script>
 </head>
 <body>
   <header>
@@ -69,7 +69,7 @@
         <!-- To add a project: copy one <article> and change the image and text -->
         <div class="cards">
           <article class="card">
-            <img src="assets/setup-script.png" alt="PC setup script summary showing apps installed and steps completed" style="object-position: left bottom" loading="lazy">
+            <img src="assets/pc-setup-run.png" alt="PC setup script summary showing apps installed and steps completed" style="object-position: left center" loading="lazy">
             <h4>PC setup script</h4>
             <p class="small">A gamer and a grandparent don't need the same computer, so it asks who it's for. <strong>Gaming</strong> installs Steam, Discord and the right NVIDIA or AMD app. <strong>Senior</strong> installs Office, Zoom and Adobe Reader, and keeps the layout simple and familiar. I keep it on a USB drive: plug it in, double-click the .bat file and let it do its thing.</p>
             <details class="more"><summary>See what it does</summary>
@@ -83,7 +83,6 @@
               <li>Saves a log and a summary of what worked and what didn't</li>
             </ul>
             </details>
-            <p class="tags">PowerShell · Windows 11 · Automation</p>
             <a class="repo" href="https://github.com/kris-castillo/windows-scripts/tree/main/pc-setup" target="_blank" rel="noopener">View on GitHub ↗</a>
           </article>
           <article class="card">
@@ -98,7 +97,6 @@
               <li>The most common checks sit right at the top</li>
             </ul>
             </details>
-            <p class="tags">PowerShell · Networking · Troubleshooting</p>
             <a class="repo" href="https://github.com/kris-castillo/windows-scripts/tree/main/network-diagnostics" target="_blank" rel="noopener">View on GitHub ↗</a>
           </article>
         </div>
@@ -107,7 +105,6 @@
         <div class="job">
           <h4>Home server</h4>
           <p class="small">I want to run my own server at home for PoE cameras and other devices, with everything stored locally instead of in someone else's cloud. Mostly I want an excuse to learn networking by breaking my own.</p>
-          <p class="tags">Planned · Networking · PoE cameras</p>
         </div>
 
         <h3 class="label">A normal day at work</h3>
@@ -131,18 +128,15 @@
         <h3 class="label">Freelance work</h3>
         <div class="job">
           <h4>Home tech, network and security setup</h4>
-          <p class="small">I set up a lot of Ring camera systems, Google mesh Wi-Fi and other home networks. I also handle the everyday stuff: TVs, streaming boxes, computers, data transfers and whatever else in the house needs to start working.</p>
-          <p class="tags">Ring · Google mesh · Data transfers</p>
+          <p class="small">I set up a lot of Ring camera systems, Google mesh Wi-Fi and other home networks. I also handle the everyday stuff: TVs, streaming boxes, computers and whatever else in the house needs to start working.</p>
         </div>
         <div class="job">
           <h4>Console repair</h4>
           <p class="small">I do modular part replacements on the Nintendo Switch, plus deep cleaning, dust removal and fresh thermal compound on both the Switch and the PS5. I haven't gotten into soldering yet, but it's high on my list.</p>
-          <p class="tags">Nintendo Switch · PS5 · Thermals</p>
         </div>
         <div class="job">
           <h4>Websites for local businesses</h4>
           <p class="small">I build sites for local contractors and service businesses like IT infrastructure companies, electricians, plumbers and food service, and I take care of the domain, hosting and ongoing support too. I've messed with WordPress, Astra and a handful of other builders, but Wix Studio has been the most intuitive for me. Lately, as the tech keeps getting better, I've been leaning into Claude to build sites and automate my workflow. I guess that officially makes me somewhat of a vibe coder.</p>
-          <p class="tags">Wix Studio · WordPress · Claude · Hosting</p>
         </div>
       </div>
     </section>
@@ -183,7 +177,7 @@
     <section class="block" id="about">
       <div><p class="num">04</p><h2>About</h2></div>
       <div>
-        <p class="text">I'm based in West Covina, California. Most days I'm diagnosing desktops and laptops, moving people's data, reinstalling Windows and walking people through the fix. I also debug a lot of phones that come in buried in pop-ups and ads, usually from shady cleaner apps, PDF apps or a home screen launcher that's taken over the whole interface. I boot them into safe mode, track down the bad apps and get them back to normal.</p>
+        <p class="text">I'm based in West Covina, California. Most days I'm diagnosing desktops and laptops, moving people's data, reinstalling Windows and rescuing phones from pop-up ads.</p>
         <p class="text">Before tech was my full focus, I spent about a decade at Starbucks, including as a Shift Supervisor, which is where I learned how to handle people when things are on fire.</p>
         <h3 class="label">Experience</h3>
         <div class="rows">
@@ -194,10 +188,10 @@
         </div>
         <h3 class="label">Certifications</h3>
         <div class="rows">
-          <div><span>Google IT Support</span></div>
-          <div><span>Google AI Essentials</span></div>
-          <div><span>Google Digital Marketing &amp; E-Commerce</span></div>
-          <div><span>CompTIA Network+</span><span>In progress</span></div>
+          <div><span><i class="cert done" role="img" aria-label="Completed"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8.3l2.3 2.3 4.7-5"/></svg></i>Google IT Support</span></div>
+          <div><span><i class="cert done" role="img" aria-label="Completed"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8.3l2.3 2.3 4.7-5"/></svg></i>Google AI Essentials</span></div>
+          <div><span><i class="cert done" role="img" aria-label="Completed"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8.3l2.3 2.3 4.7-5"/></svg></i>Google Digital Marketing &amp; E-Commerce</span></div>
+          <div><span><i class="cert doing" aria-hidden="true"></i>CompTIA Network+</span><span>In progress</span></div>
         </div>
         <p class="text after">I'm working toward Network+ now and plan to earn A+ and Security+ as well, to build a solid foundation across support, networking and security.</p>
         <h3 class="label">Professional interests</h3>
@@ -209,12 +203,12 @@
     <section class="block" id="interests">
       <div><p class="num">05</p><h2>Interests</h2></div>
       <div class="grid">
-        <div><h3>Computers</h3><p class="small">Building them, upgrading them, repairing them, figuring out why they broke. I'm also always curious about new coding languages.</p></div>
-        <div><h3>AI</h3><p class="small">Claude for coding, ChatGPT for everyday work, Perplexity for research and Ideogram for logos and images. I like finding the right tool for the job.</p></div>
+        <div><h3>Computers</h3><p class="small">Building them, upgrading them, repairing them, figuring out why they broke.</p></div>
+        <div><h3>AI</h3><p class="small">I basically have a group project going at all times: Claude codes, ChatGPT handles the everyday stuff, Perplexity does the research and Ideogram is the art department.</p></div>
         <div><h3>Tech &amp; gadgets</h3><p class="small">I appreciate really good hardware, from Thunderbolt speeds to a 300Hz display. I also love modding my Anbernic handheld and loading it up with Nintendo classics.</p></div>
         <div><h3>Gaming</h3><p class="small">Mostly RPGs and first-person shooters. All-time favorites: Dark Souls, Fallout 4, Skyrim, Pokémon and Metroid.</p></div>
-        <div><h3>Music</h3><p class="small">Guitar is my main instrument, a Fender Jaguar into a Deluxe Reverb. I'm big on music theory, effects pedals and keeping up with new gear. Some favorites: Homeshake, Interpol, Sonic Youth and the Pixies.</p></div>
-        <div><h3>Sports</h3><p class="small">Baseball, football and basketball. Dodgers, Eagles and Lakers.</p></div>
+        <div><h3>Music</h3><p class="small">Guitar is my main instrument, a Fender Jaguar into a Deluxe Reverb. I'm big on music theory, effects pedals and keeping up with new gear. Some favorites: Homeshake, Interpol and the Pixies.</p></div>
+        <div><h3>Sports</h3><p class="small">Baseball, football and basketball. Dodgers, Eagles and Lakers. Always hoping for an LA win or a Birds victory.</p></div>
       </div>
     </section>
 
@@ -240,7 +234,7 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap"><span>© 2026 Kris Castillo</span><a href="#home">Back to top</a></div>
+    <div class="wrap"><span>© 2026 Kris Castillo · Powered by GitHub Pages</span><a href="#home">Back to top</a></div>
   </footer>
 </body>
 </html>

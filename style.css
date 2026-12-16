@@ -125,6 +125,11 @@ section.block { padding: 88px 0; border-top: 1px solid var(--line); display: gri
 a.repo:hover { color: var(--accent); border-color: var(--accent); }
 .repo.soon { color: var(--muted); border-style: dashed; }
 
+.cert { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 12px; vertical-align: -3px; }
+.cert.done { border-radius: 50%; background: var(--accent); }
+.cert.done svg { width: 14px; height: 14px; fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cert.doing::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 4px rgb(245 158 11 / .18); }
+
 /* Learning */
 .learn-list { border-top: 1px solid var(--line); }
 .learn { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
