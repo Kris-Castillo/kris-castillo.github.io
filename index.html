@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kris Castillo | IT Support &amp; Technology</title>
+  <meta name="description" content="Kris Castillo's portfolio: IT support, freelance tech work, scripting and automation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kriscastillo.com/">
+  <meta property="og:title" content="Kris Castillo | IT Support &amp; Technology">
+  <meta property="og:description" content="IT support, freelance tech work, scripting and automation.">
+  <meta property="og:image" content="https://kriscastillo.com/assets/link-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#home">kriscastillo.com</a>
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <p class="eyebrow">Hi, I'm</p>
+      <div class="name">
+        <img src="assets/kris.png" alt="Kris Castillo">
+        <h1>Kris Castillo</h1>
+      </div>
+      <p class="intro">I'm into pretty much anything with a processor. Right now I work at Geek Squad, do freelance IT and web design, and spend my free time learning coding languages, automation and networking as I work toward a career in technical support engineering.</p>
+      <div class="actions">
+        <a class="btn solid" href="#projects">See my work</a>
+        <a class="btn" href="assets/Kris-Castillo-Resume.pdf" download>Download resume</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="block" id="projects">
+      <div><p class="num">01</p><h2>Projects</h2></div>
+      <div>
+        <h3 class="lead">I got tired of clicking "Next," so I learned to script it.</h3>
+        <p class="text">I do a lot of fresh Windows 11 installs and a lot of new PC setups for clients. Same apps, same settings, same menus, over and over. Somewhere around the hundredth time I thought, there's no way I should be doing this by hand.</p>
+        <p class="text">That sent me down the rabbit hole of scripting and Python, and I haven't really come out. There's something incredibly satisfying about running a few lines you put together and watching a computer set itself up. Now when I catch myself doing the same task twice, my first thought is: can I automate this?</p>
+
+        <!-- To add a project: copy one <article> and change the image and text -->
+        <div class="cards">
+          <article class="card">
+            <img src="assets/setup-script.png" alt="PC setup script summary showing apps installed and steps completed" style="object-position: left bottom" loading="lazy">
+            <h4>PC setup script</h4>
+            <p class="small">A gamer and a grandparent don't need the same computer, so it asks who it's for. <strong>Gaming</strong> installs game-focused apps and tunes settings for performance. <strong>Easy</strong> sets up the everyday basics and bumps the font size so it's comfortable to read.</p>
+            <p class="tags">Windows 11 · Automation</p>
+          </article>
+          <article class="card">
+            <img src="assets/network-toolkit.png" alt="Network diagnostics toolkit menu with 16 troubleshooting options" style="object-position: left top" loading="lazy">
+            <h4>Network diagnostics toolkit</h4>
+            <p class="small">Once the first one worked, the next question was obvious. "The internet's acting weird" usually means running the same round of checks, so I put them all in one menu: connectivity, DNS, gateway, packet loss, traceroute, Wi-Fi details and common fixes like flushing DNS or renewing the IP. It can generate a diagnostic report too.</p>
+            <p class="tags">Networking · Troubleshooting</p>
+          </article>
+        </div>
+
+        <h3 class="label">Freelance work</h3>
+        <div class="job">
+          <h4>Home tech, network and security setup</h4>
+          <p class="small">I set up a lot of Ring camera systems, Google mesh Wi-Fi and other home networks. I also handle the everyday stuff: TVs, streaming boxes, computers, data transfers and whatever else in the house needs to start working.</p>
+          <p class="tags">Ring · Google mesh · Data transfers</p>
+        </div>
+        <div class="job">
+          <h4>Console repair</h4>
+          <p class="small">I do modular part replacements on the Nintendo Switch, plus deep cleaning, dust removal and fresh thermal compound on both the Switch and the PS5. I haven't gotten into soldering yet, but it's high on my list.</p>
+          <p class="tags">Nintendo Switch · PS5 · Thermals</p>
+        </div>
+        <div class="job">
+          <h4>Websites for local businesses</h4>
+          <p class="small">I build sites for local contractors and service businesses like IT infrastructure companies, electricians, plumbers and food service. Wix Studio is my workhorse, but I'll use another platform when it fits the client better. I take care of the domain, hosting and ongoing support too.</p>
+          <p class="tags">Wix Studio · Domains · Hosting</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="block" id="roadmap">
+      <div><p class="num">02</p><h2>Roadmap</h2></div>
+      <div>
+        <p class="text intro-small">The best support people I can think of don't stop at "it works now." They want to know why it broke. This is what I'm learning to get there.</p>
+        <div class="track">
+          <div class="track-line"></div><div class="track-fill"></div><div class="track-dot"></div>
+          <div class="stop"><h3>Linux &amp; the command line</h3><p>Getting as comfortable in a terminal as I am in Windows.</p></div>
+          <div class="stop"><h3>Bash scripting</h3><p>The next step for my automation habit.</p></div>
+          <div class="stop"><h3>Networking fundamentals</h3><p>DNS, HTTP and APIs: what actually happens between a click and a page loading.</p></div>
+          <div class="stop"><h3>APIs with Postman</h3><p>Sending requests, reading responses and figuring out which side the problem is on.</p></div>
+          <div class="stop"><h3>Performance troubleshooting</h3><p>Reading CPU, memory and network graphs to find the real reason something is slow.</p></div>
+          <div class="stop"><h3>SQL</h3><p>Pulling the data I need to answer a support question myself.</p></div>
+          <div class="stop"><h3>AWS Cloud Practitioner</h3><p>Cloud fundamentals, with the certification as the goal.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="block" id="about">
+      <div><p class="num">03</p><h2>About</h2></div>
+      <div>
+        <p class="text">I'm based in West Covina, California. Most days I'm diagnosing desktops and laptops, moving people's data, reinstalling Windows and walking people through the fix. Before tech was my full focus, I spent about a decade at Starbucks, including as a Shift Supervisor, which is where I learned how to handle people when things are on fire.</p>
+        <h3 class="label">Experience</h3>
+        <div class="rows">
+          <div><span>Advanced Repair Agent, Geek Squad</span><span>2026 to now</span></div>
+          <div><span>Freelance IT Technician</span><span>2024 to now</span></div>
+          <div><span>Freelance Web Designer</span><span>2024 to now</span></div>
+          <div><span>Shift Supervisor, Starbucks</span><span>2015 to 2026</span></div>
+        </div>
+        <h3 class="label">Certifications</h3>
+        <div class="rows">
+          <div><span>Google IT Support</span></div>
+          <div><span>Google AI Essentials</span></div>
+          <div><span>Google Digital Marketing &amp; E-Commerce</span></div>
+          <div><span>CompTIA Network+</span><span>In progress</span></div>
+        </div>
+        <p class="text after">I'm working toward Network+ now and plan to earn A+ and Security+ as well, to build a solid foundation across support, networking and security.</p>
+        <h3 class="label">Professional interests</h3>
+        <p class="text after">I want to solve technical problems for the people who depend on it, whether that's IT support for a school, medical office or other facility, or support engineering at a startup, especially one building with AI.</p>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="block" id="interests">
+      <div><p class="num">04</p><h2>Interests</h2></div>
+      <div class="grid">
+        <div><h3>Computers</h3><p class="small">Building them, upgrading them, repairing them, figuring out why they broke. I'm also always curious about new coding languages.</p></div>
+        <div><h3>AI</h3><p class="small">Claude for coding, ChatGPT for everyday work, Perplexity for research and Ideogram for logos and images. I like finding the right tool for the job.</p></div>
+        <div><h3>Tech &amp; gadgets</h3><p class="small">I appreciate really good hardware, from Thunderbolt speeds to a 300Hz display. I also love modding my Anbernic handheld and loading it up with Nintendo classics.</p></div>
+        <div><h3>Gaming</h3><p class="small">Mostly RPGs and first-person shooters.</p></div>
+        <div><h3>Music</h3><p class="small">Guitar is my main instrument, a Fender Jaguar into a Deluxe Reverb. I'm big on music theory, effects pedals and keeping up with new gear.</p></div>
+        <div><h3>Sports</h3><p class="small">Baseball, football and basketball. Dodgers, Eagles and Lakers.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="block" id="contact">
+      <div><p class="num">05</p><h2>Contact</h2></div>
+      <div>
+        <p class="say">Have a role, a project or a computer that's acting weird? Say hi.</p>
+        <div class="contact">
+          <div><b>Email</b><small>kris94c@gmail.com</small></div>
+          <div class="acts"><a class="act" href="mailto:kris94c@gmail.com">Send email</a><button class="act" id="copy-email" type="button">Copy</button></div>
+        </div>
+        <div class="contact">
+          <div><b>LinkedIn</b><small>Let's connect</small></div>
+          <div class="acts"><a class="act" href="https://www.linkedin.com/in/kris-castillo-168023409/" target="_blank" rel="noopener">Open LinkedIn</a></div>
+        </div>
+        <div class="contact">
+          <div><b>GitHub</b><small>github.com/kris-castillo</small></div>
+          <div class="acts"><a class="act" href="https://github.com/kris-castillo" target="_blank" rel="noopener">Open GitHub</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><span>© 2026 Kris Castillo</span><a href="#home">Back to top</a></div>
+  </footer>
+</body>
+</html>
