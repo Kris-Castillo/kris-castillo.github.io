@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}</script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=11" defer></script>
 </head>
 <body>
   <header>
@@ -27,6 +27,7 @@
         <a href="#home">Home</a>
         <a href="#projects">Projects</a>
         <a href="#roadmap">Roadmap</a>
+        <a href="#learning">Learn</a>
         <a href="#about">About</a>
         <a href="#interests">Interests</a>
         <a href="#contact">Contact</a>
@@ -70,15 +71,65 @@
           <article class="card">
             <img src="assets/setup-script.png" alt="PC setup script summary showing apps installed and steps completed" style="object-position: left bottom" loading="lazy">
             <h4>PC setup script</h4>
-            <p class="small">A gamer and a grandparent don't need the same computer, so it asks who it's for. <strong>Gaming</strong> installs game-focused apps and tunes settings for performance. <strong>Easy</strong> sets up the everyday basics and bumps the font size so it's comfortable to read.</p>
-            <p class="tags">Windows 11 · Automation</p>
+            <p class="small">A gamer and a grandparent don't need the same computer, so it asks who it's for. <strong>Gaming</strong> installs Steam, Discord and the right NVIDIA or AMD app. <strong>Senior</strong> installs Office, Zoom and Adobe Reader, and keeps the layout simple and familiar. I keep it on a USB drive: plug it in, double-click the .bat file and let it do its thing.</p>
+            <details class="more"><summary>See what it does</summary>
+            <ul class="does">
+              <li>Removes bloatware and preloaded game apps</li>
+              <li>Turns off startup apps so the PC boots up smooth</li>
+              <li>Runs Windows updates</li>
+              <li>Creates a restore point first, in case anything goes wrong</li>
+              <li>Blocks website notifications so they can't spam you</li>
+              <li>Puts common shortcuts on the desktop</li>
+              <li>Saves a log and a summary of what worked and what didn't</li>
+            </ul>
+            </details>
+            <p class="tags">PowerShell · Windows 11 · Automation</p>
+            <!-- When the repo is up, replace this line with:
+                 <a class="repo" href="REPO_URL" target="_blank" rel="noopener">View on GitHub ↗</a> -->
+            <span class="repo soon">GitHub · coming soon</span>
           </article>
           <article class="card">
             <img src="assets/network-toolkit.png" alt="Network diagnostics toolkit menu with 16 troubleshooting options" style="object-position: left top" loading="lazy">
             <h4>Network diagnostics toolkit</h4>
             <p class="small">Once the first one worked, the next question was obvious. "The internet's acting weird" usually means running the same round of checks, so I put them all in one menu: connectivity, DNS, gateway, packet loss, traceroute, Wi-Fi details and common fixes like flushing DNS or renewing the IP. It can generate a diagnostic report too.</p>
-            <p class="tags">Networking · Troubleshooting</p>
+            <details class="more"><summary>See what it does</summary>
+            <ul class="does">
+              <li>Started as one simple test and grew into a more in-depth toolkit</li>
+              <li>Double-click the .bat file and it opens, no typing commands</li>
+              <li>Numbered menu, so you pick which test you want to run</li>
+              <li>The most common checks sit right at the top</li>
+            </ul>
+            </details>
+            <p class="tags">PowerShell · Networking · Troubleshooting</p>
+            <!-- When the repo is up, replace this line with:
+                 <a class="repo" href="REPO_URL" target="_blank" rel="noopener">View on GitHub ↗</a> -->
+            <span class="repo soon">GitHub · coming soon</span>
           </article>
+        </div>
+
+        <h3 class="label">Up next</h3>
+        <div class="job">
+          <h4>Home server</h4>
+          <p class="small">I want to run my own server at home for PoE cameras and other devices, with everything stored locally instead of in someone else's cloud. Mostly I want an excuse to learn networking by breaking my own.</p>
+          <p class="tags">Planned · Networking · PoE cameras</p>
+        </div>
+
+        <h3 class="label">A normal day at work</h3>
+        <div class="job">
+          <p class="small">I see about 10 customers a day, and it's usually some mix of:</p>
+          <ul class="does">
+            <li>Checking in client devices and tracking them through our ticketing system</li>
+            <li>Managing send-outs for repairs we can't finish in store, including shipping and handling</li>
+            <li>Phones buried in pop-ups from bad apps</li>
+            <li>Data transfers to a new computer</li>
+            <li>Windows 11 resets and fresh installs</li>
+            <li>Virus cleanup and hardware testing</li>
+            <li>Password messes, Google Workspace and Microsoft 365 setup</li>
+            <li>Printer issues: basic troubleshooting, diagnosing, updating drivers and installing software</li>
+            <li>Pairing Bluetooth devices like earbuds, cameras and smart glasses</li>
+            <li>Helping people get around their computer, like setting up favorites and desktop icons</li>
+            <li>"My internet's broken" (one time it was just auto IPv4 toggled off on a Mac)</li>
+          </ul>
         </div>
 
         <h3 class="label">Freelance work</h3>
@@ -94,8 +145,8 @@
         </div>
         <div class="job">
           <h4>Websites for local businesses</h4>
-          <p class="small">I build sites for local contractors and service businesses like IT infrastructure companies, electricians, plumbers and food service. Wix Studio is my workhorse, but I'll use another platform when it fits the client better. I take care of the domain, hosting and ongoing support too.</p>
-          <p class="tags">Wix Studio · Domains · Hosting</p>
+          <p class="small">I build sites for local contractors and service businesses like IT infrastructure companies, electricians, plumbers and food service, and I take care of the domain, hosting and ongoing support too. I've messed with WordPress, Astra and a handful of other builders, but Wix Studio has been the most intuitive for me. Lately, as the tech keeps getting better, I've been leaning into Claude to build sites and automate my workflow. I guess that officially makes me somewhat of a vibe coder.</p>
+          <p class="tags">Wix Studio · WordPress · Claude · Hosting</p>
         </div>
       </div>
     </section>
@@ -166,7 +217,7 @@
         <div><h3>AI</h3><p class="small">Claude for coding, ChatGPT for everyday work, Perplexity for research and Ideogram for logos and images. I like finding the right tool for the job.</p></div>
         <div><h3>Tech &amp; gadgets</h3><p class="small">I appreciate really good hardware, from Thunderbolt speeds to a 300Hz display. I also love modding my Anbernic handheld and loading it up with Nintendo classics.</p></div>
         <div><h3>Gaming</h3><p class="small">Mostly RPGs and first-person shooters. All-time favorites: Dark Souls, Fallout 4, Skyrim, Pokémon and Metroid.</p></div>
-        <div><h3>Music</h3><p class="small">Guitar is my main instrument, a Fender Jaguar into a Deluxe Reverb. I'm big on music theory, effects pedals and keeping up with new gear.</p></div>
+        <div><h3>Music</h3><p class="small">Guitar is my main instrument, a Fender Jaguar into a Deluxe Reverb. I'm big on music theory, effects pedals and keeping up with new gear. Some favorites: Homeshake, Interpol, Sonic Youth and the Pixies.</p></div>
         <div><h3>Sports</h3><p class="small">Baseball, football and basketball. Dodgers, Eagles and Lakers.</p></div>
       </div>
     </section>
