@@ -11,7 +11,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 66px; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, p { margin: 0; }
@@ -19,14 +19,20 @@ h1, h2, h3, h4, strong { font-weight: 500; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
 /* Header + navigation */
-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.bar { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+header { position: sticky; top: 12px; z-index: 50; margin-top: 12px; padding: 0 12px; }
+.bar { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px;
+  max-width: 1072px; padding: 5px 5px 5px 16px; }
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  background: color-mix(in srgb, var(--bg) 38%, transparent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18), inset 0 1px 0 rgb(255 255 255 / .05);
+  -webkit-backdrop-filter: blur(9px) saturate(160%); backdrop-filter: blur(9px) saturate(160%); }
+:root[data-theme="light"] .bar::before { box-shadow: 0 6px 20px rgb(0 0 0 / .06); }
 .logo { font: 14px/44px var(--mono); margin-right: auto; }
 nav { display: flex; gap: 26px; font-size: 14px; line-height: 44px; }
 nav a { transition: color .15s; }
 nav a:hover, .footer a:hover { color: var(--accent); }
+nav a.active { color: var(--accent); }
 .icon-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0;
   background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--text); cursor: pointer; }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -140,8 +146,10 @@ a.repo:hover { color: var(--accent); border-color: var(--accent); }
 
 @media (max-width: 900px) {
   .menu-btn { display: flex; }
-  nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0;
-    padding: 8px 24px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 19px; line-height: 54px; }
+  nav { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); flex-direction: column; gap: 0;
+    padding: 6px 18px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgb(0 0 0 / .18); font-size: 19px; line-height: 54px; }
   nav.open { display: flex; }
   nav a + a { border-top: 1px solid var(--line); }
   section.block { grid-template-columns: minmax(0, 1fr); padding: 64px 0; }
@@ -159,3 +167,65 @@ a.repo:hover { color: var(--accent); border-color: var(--accent); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---- Eye candy ---- */
+/* 1. sliding nav pill */
+.nav-pill { position: absolute; left: 0; top: 50%; height: 32px; width: 0; margin-top: -16px; z-index: -1; border-radius: 8px; pointer-events: none; opacity: 0;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: transform .4s cubic-bezier(.3,.8,.25,1), width .4s cubic-bezier(.3,.8,.25,1), opacity .2s; }
+@media (min-width: 901px) { nav { position: relative; isolation: isolate; } .nav-pill.on { opacity: 1; } }
+@media (max-width: 900px) { .nav-pill { display: none; } }
+
+/* 2. spotlight hover on project cards */
+.card { position: relative; isolation: isolate; }
+.card::before { content: ""; position: absolute; inset: -12px; z-index: -1; border-radius: 16px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%); }
+@media (hover: hover) { .card:hover::before { opacity: 1; } }
+
+/* 3. sections fade up */
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* 4. theme ripple */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* 5. breathing in-progress dot */
+.cert.doing::before { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 3px rgb(245 158 11 / .22); } 50% { box-shadow: 0 0 0 7px rgb(245 158 11 / .05); } }
+
+/* 6. terminal cursor */
+.logo::after { content: ""; display: inline-block; width: .55em; height: 1.1em; margin-left: 3px; vertical-align: -.2em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 7. sudo */
+.egg { position: fixed; left: 50%; bottom: 32px; z-index: 100; width: min(340px, calc(100vw - 32px)); border-radius: 12px; overflow: hidden;
+  background: #0E0E0D; color: #ECEBE6; border: 1px solid #3D3D3A; box-shadow: 0 12px 40px rgb(0 0 0 / .45); font: 14px/1.7 var(--mono);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 12px); transition: opacity .25s, transform .25s, visibility .25s; }
+.egg.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.egg-top { padding: 7px 14px; font-size: 12px; color: #9C9A93; border-bottom: 1px solid #2E2E2C; }
+.egg-body { padding: 14px; }
+.egg-body b { font-weight: 400; color: #7DB3FF; }
+
+@media (prefers-reduced-motion: reduce) { * , *::before, *::after { animation: none !important; } }
+
+/* light/dark slider */
+.switch { position: relative; flex: none; width: 60px; height: 44px; padding: 0; margin-right: 3px; background: none; border: 0; color: var(--text); cursor: pointer; border-radius: 999px; }
+.switch::before { content: ""; position: absolute; inset: 6px 0; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  background: color-mix(in srgb, var(--text) 7%, transparent); transition: border-color .2s; }
+.switch:hover::before { border-color: var(--accent); }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.knob { position: absolute; top: 9px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent);
+  transform: translateX(28px); transition: transform .4s cubic-bezier(.3,.8,.25,1); }
+:root[data-theme="light"] .knob { transform: none; }
+
+/* squared switch + breathing room from Contact */
+.switch { margin-left: 14px; border-radius: 10px; }
+.switch::before { border-radius: 10px; }
+.knob { border-radius: 7px; }
+@media (max-width: 900px) { .switch { margin-left: 0; } }
+@media (min-width: 901px) and (max-width: 1040px) { nav { gap: 22px; } .logo { font-size: 13px; } .bar { gap: 6px; padding-left: 12px; } .switch { margin-left: 12px; } }

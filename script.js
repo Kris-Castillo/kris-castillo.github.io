@@ -96,3 +96,99 @@ copyBtn.addEventListener('click', async () => {
   }
   setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
 });
+
+// Light up the nav link for the section you're currently in
+(() => {
+  const links = [...document.querySelectorAll('#nav a[href^="#"]')];
+  const sections = links.map(a => document.querySelector(a.hash));
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.35;
+    let current = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) current = i; });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+    links.forEach((a, i) => {
+      a.classList.toggle('active', i === current);
+      if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('load', queue);
+  update();
+})();
+
+// ---- Eye candy ----
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 1. pill that glides to the active nav link
+  const nav = document.getElementById('nav');
+  const pill = document.createElement('span');
+  pill.className = 'nav-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  nav.appendChild(pill);
+  const place = () => {
+    const a = nav.querySelector('a.active');
+    if (!a || !a.offsetWidth) return pill.classList.remove('on');
+    pill.style.width = (a.offsetWidth + 22) + 'px';
+    pill.style.transform = 'translateX(' + (a.offsetLeft - 11) + 'px)';
+    pill.classList.add('on');
+  };
+  new MutationObserver(recs => { if (recs.some(r => r.target.tagName === 'A')) place(); })
+    .observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  place();
+
+  // 2. spotlight follows the mouse
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left + 12) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top + 12) + 'px');
+  }));
+
+  // 3. fade sections up the first time they appear
+  if ('IntersectionObserver' in window && !calm.matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('section.block > *').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
+  // 4. theme change ripples out from the button
+  const btn = document.getElementById('theme-toggle');
+  let passing = false;
+  btn.addEventListener('click', e => {
+    if (passing || calm.matches || !document.startViewTransition) return;
+    e.stopImmediatePropagation();
+    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(() => { passing = true; btn.click(); passing = false; });
+    t.ready.then(() => document.documentElement.animate(
+      { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+      { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+    )).catch(() => {});
+  }, true);
+
+  // 7. type "sudo" anywhere
+  const egg = document.createElement('div');
+  egg.className = 'egg';
+  egg.setAttribute('role', 'status');
+  egg.innerHTML = '<div class="egg-top">kris@portfolio</div><div class="egg-body"><b>$</b> sudo<br>nice try.</div>';
+  document.body.appendChild(egg);
+  let typed = '', timer;
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') return egg.classList.remove('show');
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.target.closest('input, textarea, [contenteditable]')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === 'sudo') {
+      typed = '';
+      egg.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => egg.classList.remove('show'), 3500);
+    }
+  });
+})();
