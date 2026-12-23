@@ -78,15 +78,17 @@ stops.forEach((s, i) => {
   s.addEventListener('mouseenter', () => { if (!touchMode.matches) moveTo(i); });
   s.addEventListener('click', () => { if (!touchMode.matches) moveTo(i); });
 });
-highlight(0);
-setup();
-window.addEventListener('scroll', () => { if (touchMode.matches) queue(); }, { passive: true });
-window.addEventListener('resize', setup);
-if (document.fonts) document.fonts.ready.then(setup);
+if (track) {
+  highlight(0);
+  setup();
+  window.addEventListener('scroll', () => { if (touchMode.matches) queue(); }, { passive: true });
+  window.addEventListener('resize', setup);
+  if (document.fonts) document.fonts.ready.then(setup);
+}
 
 // Copy email
 const copyBtn = document.getElementById('copy-email');
-copyBtn.addEventListener('click', async () => {
+if (copyBtn) copyBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText('kris94c@gmail.com');
     copyBtn.textContent = 'Copied!';
@@ -192,3 +194,9 @@ copyBtn.addEventListener('click', async () => {
     }
   });
 })();
+
+// Dev log: opening one entry closes the others in its group
+document.querySelectorAll('details.log').forEach(d => d.addEventListener('toggle', () => {
+  if (!d.open) return;
+  document.querySelectorAll('details.log[data-group="' + d.dataset.group + '"]').forEach(o => { if (o !== d) o.open = false; });
+}));

@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=28">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}</script>
-  <script src="script.js?v=21" defer></script>
+  <script src="script.js?v=28" defer></script>
 </head>
 <body>
   <header>
@@ -73,15 +73,15 @@
           <article class="card">
             <img src="assets/pc-setup-run.png" alt="PC setup script summary showing apps installed and steps completed" style="object-position: left center" loading="lazy">
             <h4>PC setup script</h4>
-            <p class="small">A gamer and a grandparent don't need the same computer, so it asks who it's for. <strong>Gaming</strong> installs Steam, Discord and the right NVIDIA or AMD app. <strong>Senior</strong> installs Office, Zoom and Adobe Reader, and keeps the layout simple and familiar. I keep it on a USB drive: plug it in, double-click the .bat file and let it do its thing.</p>
+            <p class="small">A gamer and a grandparent don't need the same computer, so it asks who it's for. <strong>Gaming</strong> installs Steam, Discord and the right NVIDIA or AMD app. <strong>Senior</strong> installs everyday apps like Chrome, Zoom and Adobe Reader, and keeps the layout simple and familiar. I keep it on a USB drive: plug it in, double-click the .bat file and let it do its thing.</p>
             <details class="more"><summary>See what it does</summary>
             <ul class="does">
               <li>Removes bloatware and preloaded game apps</li>
               <li>Turns off startup apps so the PC boots up smooth</li>
               <li>Runs Windows updates</li>
-              <li>Creates a restore point first, in case anything goes wrong</li>
               <li>Blocks website notifications so they can't spam you</li>
               <li>Puts common shortcuts on the desktop</li>
+              <li>Checks for internet first and retries a failed install once</li>
               <li>Saves a log and a summary of what worked and what didn't</li>
             </ul>
             </details>
@@ -100,6 +100,36 @@
             </ul>
             </details>
             <a class="repo" href="https://github.com/kris-castillo/windows-scripts/tree/main/network-diagnostics" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+        </div>
+
+        <h3 class="label">Web app</h3>
+        <div class="cards">
+          <article class="card feature">
+            <div class="shots">
+              <img src="assets/gs-stats-1.png" alt="GS Daily Stats home screen with the Quick Add Activity buttons" loading="lazy">
+              <img src="assets/gs-stats-2.png" alt="Live daily totals that update automatically as activities are logged" loading="lazy">
+              <img src="assets/gs-stats-3.png" alt="The generated daily checkout summary with a copy button" loading="lazy">
+            </div>
+            <h4>GS Daily Stats</h4>
+            <p class="small">At the end of every shift I report my numbers, and counting them by hand is easy to get wrong. So I built an app that does the counting. I tap what I just finished, like a service tag, a quick tag, a PM sale, a 5 star pickup or a shipment, and it keeps my totals, membership percentage and revenue up to date on its own. When the day's done it writes the checkout report, ready to paste into Microsoft Teams. I designed it with ChatGPT's help and kept improving it based on how I actually used it.</p>
+            <details class="more"><summary>See what it does</summary>
+            <ul class="does">
+              <li>Quick Add buttons for service tags, quick tags, PM sales, 5 star pickups, sales, functionality check tags, RLCs and shipments</li>
+              <li>Calculates customers helped, memberships, membership percentage and combined tags automatically</li>
+              <li>Keeps service revenue and standalone sales revenue separate</li>
+              <li>Quick Tag Memory saves device details and work notes so repeat entries are fast</li>
+              <li>Review, edit or delete any entry and the totals recalculate</li>
+              <li>One tap copies the formatted checkout summary for Teams</li>
+              <li>Dark mode and a layout built for phones</li>
+              <li>Installs on an iPhone home screen like a normal app, no app store needed</li>
+              <li>Clear Day resets everything but keeps your name</li>
+            </ul>
+            <p class="small built">Built with HTML, CSS and JavaScript as a Progressive Web App (web app manifest and service worker). Data stays on the device in LocalStorage and it's hosted on Netlify. I worked on versioned caching so new releases can reach the installed app without reinstalling the icon.</p>
+            </details>
+            <!-- When you have the Netlify link, add under here:
+                 <a class="repo" href="NETLIFY_URL" target="_blank" rel="noopener">Open the app ↗</a> -->
+            <p class="fine">Personal project. Not affiliated with or endorsed by Geek Squad.</p>
           </article>
         </div>
 
@@ -140,6 +170,10 @@
           <h4>Websites for local businesses</h4>
           <p class="small">I build sites for local contractors and service businesses like IT infrastructure companies, electricians, plumbers and food service, and I take care of the domain, hosting and ongoing support too. I've messed with WordPress, Astra and a handful of other builders, but Wix Studio has been the most intuitive for me. Lately, as the tech keeps getting better, I've been leaning into Claude to build sites and automate my workflow. I guess that officially makes me somewhat of a vibe coder.</p>
         </div>
+
+        <h3 class="label">Dev logs</h3>
+        <p class="small">I keep notes on what I build, what broke and what I changed. They're on their own page so they stay out of the way.</p>
+        <a class="repo" href="devlog.html">Read the dev logs →</a>
       </div>
     </section>
 
@@ -152,10 +186,14 @@
           <div class="track-line"></div><div class="track-fill"></div><div class="track-dot"></div>
           <div class="stop"><h3>Linux &amp; the command line</h3><p>Getting as comfortable in a terminal as I am in Windows.</p></div>
           <div class="stop"><h3>Bash scripting</h3><p>The next step for my automation habit.</p></div>
+          <div class="stop"><h3>Python</h3><p>Going past batch files and PowerShell, with APIs and small support tools as the first projects.</p></div>
+          <div class="stop"><h3>Git &amp; GitHub</h3><p>Already shipping my scripts and this site with it. Next up: branches and pull requests.</p></div>
           <div class="stop"><h3>Networking fundamentals</h3><p>DNS, HTTP and APIs: what actually happens between a click and a page loading.</p></div>
           <div class="stop"><h3>APIs with Postman</h3><p>Sending requests, reading responses and figuring out which side the problem is on.</p></div>
           <div class="stop"><h3>Performance troubleshooting</h3><p>Reading CPU, memory and network graphs to find the real reason something is slow.</p></div>
           <div class="stop"><h3>SQL</h3><p>Pulling the data I need to answer a support question myself.</p></div>
+          <div class="stop"><h3>Microsoft 365 &amp; Entra admin</h3><p>I set up Microsoft 365 for customers already. Next is the admin side company IT teams use: users, licenses, password resets and permissions.</p></div>
+          <div class="stop"><h3>Ticketing &amp; support tools</h3><p>I live in a ticketing system every day at Geek Squad. Next I want to learn the ones software companies run on, like Jira and Zendesk.</p></div>
           <div class="stop"><h3>AWS Cloud Practitioner</h3><p>Cloud fundamentals, with the certification as the goal.</p></div>
         </div>
       </div>
@@ -180,7 +218,7 @@
       <div><p class="num">04</p><h2>About</h2></div>
       <div>
         <p class="text">I'm based in West Covina, California. Most days I'm diagnosing desktops and laptops, moving people's data, reinstalling Windows and rescuing phones from pop-up ads.</p>
-        <p class="text">Before tech was my full focus, I spent about a decade at Starbucks, including as a Shift Supervisor, which is where I learned how to handle people when things are on fire. Now I'm combining those 10 years with the thing I geek out on most, pursuing a career in IT where I can fix people's problems and make their day a lot less stressful.</p>
+        <p class="text">Before tech was my full focus, I spent about a decade at Starbucks, including as a Shift Supervisor, which is where I learned how to handle people when things are on fire. Now I'm combining those 10 years with the thing I nerd out on most, pursuing a career in IT where I can fix people's problems and make their day a lot less stressful.</p>
         <h3 class="label">Experience</h3>
         <div class="rows">
           <div><span>Advanced Repair Agent, Geek Squad</span><span>2026 to now</span></div>
@@ -206,7 +244,7 @@
     <section class="block" id="interests">
       <div><p class="num">05</p><h2>Interests</h2></div>
       <div class="grid">
-        <div><h3>Computers</h3><p class="small">Building them, upgrading them, repairing them, figuring out why they broke. I'm always geeking out over new parts and components, and I will absolutely watch a benchmark video for a GPU I have no plans to buy.</p></div>
+        <div><h3>Computers</h3><p class="small">Building them, upgrading them, repairing them, figuring out why they broke. I'm always nerding out over new parts and components, and I will absolutely watch a benchmark video for a GPU I have no plans to buy.</p></div>
         <div><h3>AI</h3><p class="small">I basically have a group project going at all times: Claude codes, ChatGPT handles the everyday stuff, Perplexity does the research and Ideogram is the art department.</p></div>
         <div><h3>Tech &amp; gadgets</h3><p class="small">I appreciate really good hardware, from Thunderbolt speeds to a 300Hz display. I also love modding my Anbernic handheld and loading it up with Nintendo classics.</p></div>
         <div><h3>Gaming</h3><p class="small">Mostly RPGs and first-person shooters. All-time favorites: Dark Souls, Fallout 4, Skyrim, Pokémon and Metroid. And sadly... I'm still addicted to Valorant.</p></div>
@@ -237,7 +275,7 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap"><span>© 2026 Kris Castillo · Powered by GitHub Pages</span><a href="#home">Back to top</a></div>
+    <div class="wrap"><span>© 2026 Kris Castillo · Powered by GitHub Pages</span><span class="foot-links"><a href="devlog.html">Dev logs</a><a href="#home">Back to top</a></span></div>
   </footer>
 </body>
 </html>

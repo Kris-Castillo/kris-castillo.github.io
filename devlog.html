@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev logs | Kris Castillo</title>
+  <meta name="description" content="Dev logs for Kris Castillo's scripts and website: what I built, what broke and what I changed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kriscastillo.com/devlog.html">
+  <meta property="og:title" content="Dev logs | Kris Castillo">
+  <meta property="og:description" content="What I built, what broke and what I changed.">
+  <meta property="og:image" content="https://kriscastillo.com/assets/link-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=28">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}</script>
+  <script src="script.js?v=28" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="index.html">kriscastillo.com</a>
+      <nav id="nav">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="index.html#learning">Learn</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#interests">Interests</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="switch" id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <span class="knob">
+        <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </span>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="block" id="devlogs">
+      <div><p class="num">Log</p><h2>Dev logs</h2></div>
+      <div>
+        <h3 class="lead">What I built, what broke and what I changed.</h3>
+        <p class="text">Open a project to see its history. The newest entry is first.</p>
+
+        <details class="topic" open>
+          <summary><span><h3>PC setup script</h3><span class="count">2 entries</span></span></summary>
+          <div class="topic-body">
+        <details class="job log" name="log-script" data-group="log-script" open>
+          <summary><span><span class="log-date">Dec 18, 2026 · v1.1</span><h4>Fixing a hang and cutting it down to the basics</h4></span></summary>
+          <p class="small">The script was dying halfway through a run. After going through it line by line, I found the cause: Microsoft 365 had snuck into the install list and was making the whole thing hang. I pulled it out, then trimmed the rest down to what a fresh PC actually needs. The restore point is gone (there's nothing to restore on a brand new machine) and so is VLC, an outdated app nobody asks for anymore. A lot of what I removed was extras an AI suggested that sounded smart but didn't earn their place.</p>
+          <p class="small">I also made it sturdier for real-world use. It now blocks the PC from sleeping while it runs, so a laptop on battery can't doze off halfway through an install. It checks for an internet connection before starting, retries a failed install once (winget fails randomly now and then), and shows a version number on the banner so I always know which copy I'm running.</p>
+        </details>
+        <details class="job log" name="log-script" data-group="log-script">
+          <summary><span><span class="log-date">Nov 27, 2026 · v1.0</span><h4>First working version</h4></span></summary>
+          <p class="small">The first version that worked from start to finish. It asks whether the PC is for gaming or a senior, installs that profile's apps, removes bloatware, disables startup apps, blocks browser notifications and runs Windows Update. It also created a restore point before changing anything. This is the one I started running on real machines, which is how I found what was wrong with it.</p>
+        </details>
+          </div>
+        </details>
+
+        <details class="topic">
+          <summary><span><h3>This website</h3><span class="count">3 entries</span></span></summary>
+          <div class="topic-body">
+        <details class="job log" name="log-web" data-group="log-web" open>
+          <summary><span><span class="log-date">Dec 16, 2026 · v1.2</span><h4>Glass header and a lot of little details</h4></span></summary>
+          <p class="small">I came across a site with a floating header, soft corners and a glass effect, and I wanted to see if I could pull it off here. The header now floats off the top with rounded corners to match the buttons, and you can see the page blur and move behind it. The link for the section you're in lights up as you scroll, with a small pill that glides between them.</p>
+          <p class="small">Then I kept going with the small stuff: a soft glow that follows your mouse over the project cards, sections that fade up as you scroll, a light and dark switch that ripples out from the button, a breathing dot on the certs I'm working on and a cursor blinking next to the logo. There's also one hidden surprise on the site if you type the right thing.</p>
+        </details>
+        <details class="job log" name="log-web" data-group="log-web">
+          <summary><span><span class="log-date">Dec 16, 2026 · v1.1</span><h4>Going live on my own domain</h4></span></summary>
+          <p class="small">The first version was only reachable at a github.io address. I moved my domain off Carrd, pointed it at GitHub Pages and turned on HTTPS, so kriscastillo.com now runs on free hosting. After that it was polish: a Learn section with the channels and books I study from, dropdowns on the script cards so they stay clean, a downloadable resume, and a roadmap dot that follows your scroll on phones and your mouse on desktop.</p>
+        </details>
+        <details class="job log" name="log-web" data-group="log-web">
+          <summary><span><span class="log-date">Dec 2026 · v1.0</span><h4>Where it started</h4></span></summary>
+          <p class="small">My buddy Matt has a clean site powered by Jekyll and GitHub, and he's the one who introduced me to GitHub and what it can do. I took some core ideas from his site: simple, fast and nothing extra. I designed it as mockups first, then built it with Claude as plain HTML, CSS and JavaScript with no frameworks. Dark by default, a light mode that remembers your choice, and every project, cert and interest on the page is real.</p>
+        </details>
+          </div>
+        </details>
+
+        <a class="repo" href="index.html#projects">← Back to projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><span>© 2026 Kris Castillo · Powered by GitHub Pages</span><span class="foot-links"><a href="index.html">Back to portfolio</a></span></div>
+  </footer>
+</body>
+</html>

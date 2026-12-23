@@ -229,3 +229,43 @@ a.repo:hover { color: var(--accent); border-color: var(--accent); }
 .knob { border-radius: 7px; }
 @media (max-width: 900px) { .switch { margin-left: 0; } }
 @media (min-width: 901px) and (max-width: 1040px) { nav { gap: 22px; } .logo { font-size: 13px; } .bar { gap: 6px; padding-left: 12px; } .switch { margin-left: 12px; } }
+
+.log-date { margin-bottom: 4px; font: 12px var(--mono); color: var(--accent); }
+.job .small + .small { margin-top: 10px; }
+
+/* collapsible dev log */
+.log summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.log summary::-webkit-details-marker { display: none; }
+.log summary h4 { margin-bottom: 0; }
+.log summary::after { content: ""; flex: none; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s, border-color .15s; }
+.log[open] summary::after { transform: translateY(1px) rotate(225deg); }
+.log summary:hover::after { border-color: var(--accent); }
+.log summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+.log[open] summary { margin-bottom: 10px; }
+
+/* featured app card */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card .shots img { aspect-ratio: 1 / 2.05; object-fit: cover; object-position: top; border-radius: 14px; }
+.built { margin-top: 8px; }
+.fine { margin-top: 16px; font: 12px var(--mono); color: var(--muted); }
+@media (max-width: 600px) {
+  .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  .shots img { scroll-snap-align: start; }
+}
+
+/* dev log page: project dropdowns that hold the entry dropdowns */
+.foot-links { display: flex; gap: 22px; }
+.topic { margin-top: 28px; border-top: 1px solid var(--line); }
+.topic + .topic { margin-top: 0; }
+.topic:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+.topic > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary h3 { font-size: 20px; letter-spacing: -.01em; transition: color .15s; }
+.topic > summary:hover h3 { color: var(--accent); }
+.topic .count { display: block; margin-top: 4px; font: 12px var(--mono); color: var(--muted); }
+.topic > summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s, border-color .15s; }
+.topic[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.topic > summary:hover::after { border-color: var(--accent); }
+.topic > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+.topic-body { margin: 0 0 22px 3px; padding-left: 20px; border-left: 1px solid var(--line); }
+.topic-body .job:first-child { padding-top: 4px; }
