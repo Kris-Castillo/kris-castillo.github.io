@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kris Castillo | IT Support &amp; Technology</title>
-<meta name="description" content="Kris Castillo's portfolio: IT support, freelance tech work, scripting and automation.">
+<title>Kris Castillo | Technical Support</title>
+<meta name="description" content="Kris Castillo's portfolio: technical support, troubleshooting, scripting and automation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kriscastillo.com/">
-<meta property="og:title" content="Kris Castillo | IT Support &amp; Technology">
-<meta property="og:description" content="Kris Castillo's portfolio: IT support, freelance tech work, scripting and automation.">
+<meta property="og:title" content="Kris Castillo | Technical Support">
+<meta property="og:description" content="Kris Castillo's portfolio: technical support, troubleshooting, scripting and automation.">
 <meta property="og:image" content="https://kriscastillo.com/assets/link-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=34">
 <script>
 // phones start light, computers start dark, and the visitor's own choice always wins
 (() => { let t; try { t = localStorage.getItem('theme-choice'); } catch (e) {}
@@ -26,7 +26,7 @@
 <canvas id="castle" aria-hidden="true"></canvas>
 <header>
   <a class="logo" href="#home">kriscastillo.com<i></i></a>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#day">A normal day</a><a href="#about">About</a><a href="freelance.html">Freelance</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#day">A normal day</a><a href="#about">About</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></nav>
   <button id="theme" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   <a class="btn solid" href="assets/Kris-Castillo-Resume.pdf" download>Resume</a>
 <button id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -36,7 +36,7 @@
   <div>
     <p class="hi">Hi, I'm</p>
     <div class="name"><img src="assets/kris.png" alt="Kris Castillo"><h1>Kris Castillo</h1></div>
-    <p class="intro">I'm into pretty much anything with a processor. Right now I work at Geek Squad, do freelance IT and web design, and spend my free time learning coding languages, automation and networking as I work toward a career in technical support engineering.</p>
+    <p class="intro">I fix technical problems for people, and I want to do that at a software company. Right now I help about 10 customers a day at Geek Squad and write scripts for the problems that keep coming back. I'm learning APIs, logs and SQL to move into technical support engineering.</p>
     <div class="acts"><a class="btn solid" href="#projects">See my work</a><a class="btn" href="mailto:kris94c@gmail.com">Get in touch</a></div>
   </div>
   <div class="slot" id="slot"><img src="assets/castle.png" alt="A small castle made of big blocks with a blue door"></div>
@@ -44,45 +44,51 @@
 
 <section class="lead" id="projects">
   <h2 class="rise">Projects</h2>
-  <p class="big-text rise">This is what I'm working on to build my skills and my portfolio. Most of it started the same way: a problem kept coming up at work or with a client, and I wanted a faster way to fix it. I keep notes on what I build, what broke and what I changed in my <a class="inl" href="devlog.html">dev logs</a>.</p>
+  <p class="big-text rise">Most of these started the same way: a problem kept coming up at work or with a client, so I built something to fix it faster. I write down what I build, what broke and what I changed in my <a class="inl" href="devlog.html">dev logs</a>.</p>
 </section>
 
 <section id="work" aria-label="Projects">
  <div class="pin">
   <div class="tabs" id="tabs"></div>
   <div class="track" id="track">
-   <article class="tile" data-demo="setup" data-tab="PC setup">
-    <div class="about">
-      <p class="kind">PowerShell script</p>
-      <h3>PC setup script</h3>
-      <p class="say">I got tired of clicking "Next," so I learned to script it.</p>
-      <p>A gamer and a grandparent don't need the same computer, so it asks who it's for. Then it automates the whole setup: one file to run instead of a bunch of commands to type.</p>
-      <p>Yes, Ninite can install the apps. This also turns off a bunch of annoying Windows stuff, like website notifications, startup apps and preloaded junk.</p>
-      <div class="row"><button class="chip" id="p1" aria-pressed="true">Run Gaming</button><button class="chip" id="p2" aria-pressed="false">Run Senior</button></div>
-      <div><a class="link" href="https://github.com/kris-castillo/windows-scripts/tree/main/pc-setup" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-      <p class="fine">Simulated run, sped up.</p>
-    </div>
-    <div class="demo"><div class="win" role="img" aria-label="Simulated PowerShell run of the PC setup script"><div class="bar">Administrator: Windows PowerShell<b><i>─</i><i>☐</i><i>✕</i></b></div><pre class="term"></pre></div><div class="panel" id="panel" aria-hidden="true"></div></div>
-   </article>
    <article class="tile" data-demo="net" data-tab="Network toolkit">
     <div class="about">
       <p class="kind">PowerShell script</p>
       <h3>Network diagnostics toolkit</h3>
-      <p>"The internet's acting weird" usually means running the same round of checks. This script automates them, so I pick a number from a menu instead of typing out every command.</p>
-      <p>It covers connectivity, DNS, gateway, packet loss, traceroute, Wi-Fi details and common fixes like flushing DNS or renewing the IP.</p>
-      <div class="row"><button class="chip" data-replay>Run it again</button></div>
-      <div><a class="link" href="https://github.com/kris-castillo/windows-scripts/tree/main/network-diagnostics" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      <div class="more">
+        <p>"The internet's acting weird" usually means running the same round of checks. This script automates them, so I pick a number from a menu instead of typing out every command.</p>
+        <p>It covers connectivity, DNS, gateway, packet loss, traceroute, Wi-Fi details and common fixes like flushing DNS or renewing the IP.</p>
+        <div class="lk"><a class="link" href="https://github.com/kris-castillo/windows-scripts/tree/main/network-diagnostics" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+      <div class="row"><button class="chip readme" type="button" aria-expanded="false">Read me</button><button class="chip" data-replay>Run it again</button></div>
       <p class="fine">Simulated run with an example DNS problem.</p>
     </div>
     <div class="demo"><div class="win black" role="img" aria-label="Simulated run of the network toolkit finding and fixing a DNS problem"><div class="bar">Administrator: Network Diagnostics Toolkit<b><i>─</i><i>☐</i><i>✕</i></b></div><pre class="term"></pre></div></div>
+   </article>
+   <article class="tile" data-demo="setup" data-tab="PC setup">
+    <div class="about">
+      <p class="kind">PowerShell script</p>
+      <h3>PC setup script</h3>
+      <div class="more">
+        <p class="say">I got tired of clicking "Next," so I learned to script it.</p>
+        <p>A gamer and a grandparent don't need the same computer, so it asks who it's for. Then it automates the whole setup: one file to run instead of a bunch of commands to type.</p>
+        <p>Yes, Ninite can install the apps. This also turns off a bunch of annoying Windows stuff, like website notifications, startup apps and preloaded junk.</p>
+        <div class="lk"><a class="link" href="https://github.com/kris-castillo/windows-scripts/tree/main/pc-setup" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </div>
+      <div class="row"><button class="chip readme" type="button" aria-expanded="false">Read me</button><button class="chip" id="p1" aria-pressed="true">Run Gaming</button><button class="chip" id="p2" aria-pressed="false">Run Senior</button></div>
+      <p class="fine">Simulated run, sped up.</p>
+    </div>
+    <div class="demo"><div class="win" role="img" aria-label="Simulated PowerShell run of the PC setup script"><div class="bar">Administrator: Windows PowerShell<b><i>─</i><i>☐</i><i>✕</i></b></div><pre class="term"></pre></div><div class="panel" id="panel" aria-hidden="true"></div></div>
    </article>
    <article class="tile" data-demo="one" data-tab="OneDrive fix">
     <div class="about">
       <p class="kind">PowerShell script</p>
       <h3>OneDrive Recovery Toolkit</h3>
-      <p>Sometimes OneDrive just stops working, and uninstalling it doesn't fix it. When you go to reinstall it, it says a newer version already exists. But when you check, it's not there.</p>
-      <p>This script automates the whole fix, so nobody has to type a bunch of commands one by one. Phase 1 fully removes OneDrive and checks that nothing is left behind. Phase 2 reinstalls it clean.</p>
-      <div class="row"><button class="chip" data-replay>Run it again</button></div>
+      <div class="more">
+        <p>Sometimes OneDrive just stops working, and uninstalling it doesn't fix it. When you go to reinstall it, it says a newer version already exists. But when you check, it's not there.</p>
+        <p>This script automates the whole fix, so nobody has to type a bunch of commands one by one. Phase 1 fully removes OneDrive and checks that nothing is left behind. Phase 2 reinstalls it clean.</p>
+      </div>
+      <div class="row"><button class="chip readme" type="button" aria-expanded="false">Read me</button><button class="chip" data-replay>Run it again</button></div>
       <p class="fine">Simulated run with example commands.</p>
     </div>
     <div class="demo"><div class="win" role="img" aria-label="Simulated run that removes a broken OneDrive, checks for leftovers and reinstalls it"><div class="bar">Administrator: Windows PowerShell<b><i>─</i><i>☐</i><i>✕</i></b></div><pre class="term"></pre></div>
@@ -92,9 +98,11 @@
     <div class="about">
       <p class="kind">Web app</p>
       <h3>GS Daily Stats</h3>
-      <p>At the end of every shift I report my numbers, and counting them by hand is easy to get wrong. So I built an app that does the counting. When the day's done it writes the checkout report, ready to paste into Microsoft Teams.</p>
-      <p>I designed it with ChatGPT's help and kept improving it based on how I actually used it.</p>
-      <div class="row"><button class="chip" data-replay>Run it again</button></div>
+      <div class="more">
+        <p>At the end of every shift I report my numbers, and counting them by hand is easy to get wrong. So I built an app that does the counting. When the day's done it writes the checkout report, ready to paste into Microsoft Teams.</p>
+        <p>I designed it with ChatGPT's help and kept improving it based on how I actually used it.</p>
+      </div>
+      <div class="row"><button class="chip readme" type="button" aria-expanded="false">Read me</button><button class="chip" data-replay>Run it again</button></div>
       <p class="fine">Personal project. Not affiliated with or endorsed by Geek Squad. Recreated screens, sample numbers.</p>
     </div>
     <div class="demo"><div class="phone" role="img" aria-label="Stand-in of the stats app adding up a day of work"><div class="scr" id="app">
@@ -105,53 +113,48 @@
       </div></div>
       <div class="sheet" id="sheet"><div class="box"><h4>Checkout report</h4><pre id="rep"></pre><span class="go" id="cp">Copy report</span></div></div><div class="tap" id="tap"></div></div></div></div>
    </article>
-   <article class="tile next" data-tab="Up next">
-    <div class="rack" aria-hidden="true"></div>
-    <div class="about"><h3>Up next: home server</h3><p>I want to run my own server at home for PoE cameras and other devices, with everything stored locally instead of in someone else's cloud. Mostly I want an excuse to learn networking by breaking my own.</p></div>
+   <article class="tile" data-demo="case" data-tab="Up next">
+    <div class="about">
+      <p class="kind">Up next</p>
+      <h3>API support case</h3>
+      <div class="more">
+        <p>I'm going to take an API request that fails, trace it through the logs to the cause, and write it up the way a support engineer would.</p>
+        <p>That means what the customer saw, what I checked, what was actually wrong and how I'd explain it to them.</p>
+      </div>
+      <div class="row"><button class="chip readme" type="button" aria-expanded="false">Read me</button><button class="chip" data-replay>Run it again</button></div>
+      <p class="fine">A preview of the idea. I haven't built this one yet.</p>
+    </div>
+    <div class="demo"><div class="win black" role="img" aria-label="Preview of tracing a failed API request through the logs"><div class="bar">support-case<b><i>─</i><i>☐</i><i>✕</i></b></div><pre class="term"></pre></div></div>
    </article>
   </div>
  </div>
 </section>
 
 <section class="day" id="day">
-  <div class="stick"><h2>A normal day at work</h2><p>At Geek Squad I help about 10 customers a day, in person, with a mix of:</p></div>
+  <div class="stick"><h2>A normal day at work</h2><p>I help about 10 customers a day at Geek Squad, in person. A big part of the job is explaining technical problems in plain language.</p></div>
   <ul>
-    <li><b>Device check-in</b><span>Finding out what's wrong, opening a ticket and tracking each repair in our ticketing system</span></li>
-    <li><b>Windows troubleshooting</b><span>General fixes, resets and clean Windows 11 installs</span></li>
-    <li><b>Mac troubleshooting</b><span>Software issues, resets and connection problems, like an IPv4 setting that had been switched off</span></li>
-    <li><b>Accounts and sign-in</b><span>Passwords, email and two-factor authentication (2FA/MFA)</span></li>
-    <li><b>Cloud and productivity</b><span>Cloud storage, Google Workspace and Microsoft 365 setup</span></li>
-    <li><b>Virus and pop-up removal</b><span>Cleaning up infected computers and phones full of pop-ups</span></li>
-    <li><b>Data transfers</b><span>Moving files safely between computers and phones</span></li>
-    <li><b>Hardware</b><span>PC part installs and hardware testing</span></li>
-    <li><b>Printers</b><span>Troubleshooting, driver updates and software installs</span></li>
-    <li><b>Phones and accessories</b><span>Phone support, Bluetooth pairing, and screen protectors for iPhone and Samsung</span></li>
-    <li><b>Gaming consoles</b><span>Diagnosing and troubleshooting console problems</span></li>
-    <li><b>Repair send-outs</b><span>Shipping and handling for repairs we can't finish in store</span></li>
+    <li><b>Technical troubleshooting</b><span>Diagnosing Windows and Mac problems, from software errors to hardware testing, and finding out what's actually wrong before fixing it</span></li>
+    <li><b>Case management</b><span>Opening a ticket for every device, documenting the problem and tracking it through repair</span></li>
+    <li><b>Account access and MFA</b><span>Password, email and sign-in problems, including multi-factor authentication</span></li>
+    <li><b>Cloud and productivity tools</b><span>Setting up Microsoft 365, Google Workspace and cloud storage</span></li>
+    <li><b>Malware removal and data migration</b><span>Cleaning up infected devices and moving customers' data safely to new ones</span></li>
+    <li><b>Training and documentation</b><span>Training new teammates on check-in and ticketing, and writing a printer troubleshooting guide</span></li>
   </ul>
 </section>
 
 <section class="me" id="about">
   <h2 class="rise">About</h2>
-  <div class="two rise"><p class="text">I'm based in West Covina, California. Most days I'm diagnosing desktops and laptops, moving people's data, reinstalling Windows and rescuing phones from pop-up ads.</p><p class="text">Before tech was my full focus, I spent about a decade at Starbucks, including as a Shift Supervisor, which is where I learned how to handle people when things are on fire. Now I'm combining those 10 years with the thing I nerd out on most, pursuing a career in IT where I can fix people's problems and make their day a lot less stressful.</p></div>
+  <div class="two rise"><p class="text">I'm based in West Covina, California. Most days I'm diagnosing desktops and laptops, moving people's data, reinstalling Windows and rescuing phones from pop-up ads.</p><p class="text">Before tech was my full focus, I spent about a decade at Starbucks, including as a Shift Supervisor, which is where I learned how to handle people when things are on fire. Now I'm combining those 10 years with the thing I nerd out on most, pursuing a career in technical support where I can fix people's problems and make their day a lot less stressful.</p></div>
   <div class="two facts"><div class="rise"><h3>Experience</h3><div><span>Advanced Repair Agent, Geek Squad</span><span>2026 to now</span></div><div><span>Shift Supervisor, Starbucks</span><span>2015 to 2026</span></div></div><div class="rise"><h3>Certifications</h3><div class="ok"><span>Google IT Support</span><span>Completed</span></div><div class="ok"><span>Google AI Essentials</span><span>Completed</span></div><div class="ok"><span>Google Digital Marketing &amp; E-Commerce</span><span>Completed</span></div><div class=""><span>CompTIA Network+</span><span>In progress</span></div><div class=""><span>CompTIA Security+</span><span>In progress</span></div></div></div>
 </section>
 
-<section class="side"><a class="big rise" href="freelance.html"><div><h2>Freelance work</h2><p>Home tech setups, console repair and websites for local businesses.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></section>
-
 <section class="road" id="roadmap">
-  <div class="stick"><h2>Roadmap</h2><p>The best support people I can think of don't stop at "it works now." They want to know why it broke. This is what I'm learning to get there.</p></div>
+  <div class="stick"><h2>Roadmap</h2><p>The best support people I can think of don't stop at "it works now." They want to know why it broke. These are the skills I'm focused on right now to get there.</p></div>
   <div class="path" id="path"><u></u><s></s><i id="dot"></i>
-    <p class="stage">Find the real problem</p>
-    <div class="stop"><h3>Logs &amp; performance</h3><p>Reading application and system logs to match timestamps and error messages with what the user actually saw. Then checking CPU, memory and network graphs, so I can explain why something broke, not just that it did.</p><p class="topics"><span>Event Viewer</span><span>Linux logs</span><span>Resource graphs</span></p></div>
     <div class="stop"><h3>APIs &amp; HTTP</h3><p>Sending requests in Postman, reading the responses and knowing what a 401, 404 or 500 is telling me. The goal is to recreate a customer's problem myself and figure out which side it's on.</p><p class="topics"><span>Postman</span><span>Status codes</span><span>JSON</span></p></div>
-    <div class="stop"><h3>Networking</h3><p>Following everything that happens between a click and a page loading, from DNS to ports to routing. I'm studying it for Network+, and it's what my diagnostics toolkit is built around.</p><p class="topics"><span>DNS</span><span>TCP/IP</span><span>Network+</span></p></div>
-    <p class="stage">Fix it faster</p>
-    <div class="stop"><h3>Command line &amp; scripting</h3><p>Getting as comfortable in a Linux terminal as I am in Windows, then going past PowerShell into Bash and Python. My scripts and this site already live on GitHub, and branches and pull requests are next.</p><p class="topics"><span>Linux</span><span>Bash</span><span>Python</span><span>Git</span></p></div>
+    <div class="stop"><h3>Logs &amp; root cause</h3><p>Reading application and system logs to match timestamps and error messages with what the user actually saw, so I can explain why something broke, not just that it did.</p><p class="topics"><span>Event Viewer</span><span>Linux logs</span></p></div>
     <div class="stop"><h3>SQL</h3><p>Writing queries that filter, join and count records, so I can look up the data behind a support question myself instead of waiting on someone else.</p><p class="topics"><span>Queries</span><span>Joins</span></p></div>
-    <p class="stage">Support a whole company</p>
-    <div class="stop"><h3>Business tools &amp; admin</h3><p>I already set up Microsoft 365 for customers and work out of a ticketing system every day. Next is the company side: users, licenses, password resets and permissions, plus the ticketing tools software teams use.</p><p class="topics"><span>Microsoft 365</span><span>Entra ID</span><span>Jira</span><span>Zendesk</span></p></div>
-    <div class="stop"><h3>Cloud</h3><p>Learning how companies host their apps: the servers, storage, databases and access controls behind them. The AWS Cloud Practitioner certification is the goal.</p><p class="topics"><span>AWS</span><span>Cloud Practitioner</span></p></div>
+    <div class="stop"><h3>Linux &amp; Python</h3><p>Getting as comfortable in a Linux terminal as I am in Windows, then going past PowerShell into Bash and Python to automate more of the work.</p><p class="topics"><span>Command line</span><span>Bash</span><span>Python</span></p></div>
   </div>
   <div class="learn"><h3>What I learn from</h3><p><a class="chip" href="https://www.professormesser.com" target="_blank" rel="noopener">Professor Messer <span aria-hidden="true">↗</span></a><a class="chip" href="https://www.youtube.com/@PowerCertAnimatedVideos" target="_blank" rel="noopener">PowerCert Animated Videos <span aria-hidden="true">↗</span></a><a class="chip" href="https://www.youtube.com/watch?v=kqtD5dpn9C8" target="_blank" rel="noopener">Programming with Mosh <span aria-hidden="true">↗</span></a><a class="chip" href="https://www.goodreads.com/book/show/60814111-intro-to-python-programming" target="_blank" rel="noopener">Intro to Python Programming <span aria-hidden="true">↗</span></a><a class="chip" href="https://www.booksamillion.com/p/Front-End-Back-Development-Html/Jon-Duckett/9781119813095" target="_blank" rel="noopener">Jon Duckett’s web development set <span aria-hidden="true">↗</span></a></p></div>
 </section>
@@ -181,11 +184,11 @@
   <div class="slot" id="slot2"><img src="assets/castle-on.png" alt="The block castle glowing in the evening"></div>
 </section>
 </main>
-<footer class="foot"><span>© 2026 Kris Castillo · Powered by GitHub Pages</span><a href="#home">Back to top</a><a href="devlog.html">Dev logs</a></footer>
-<script src="lenis.min.js?v=32"></script>
-<script src="three.bundle.js?v=32"></script>
-<script src="scene.js?v=32"></script>
-<script src="demos.js?v=32"></script>
-<script src="main.js?v=32"></script>
+<footer class="foot"><span>© 2026 Kris Castillo · Powered by GitHub Pages</span><a href="#home">Back to top</a><a href="devlog.html">Dev logs</a><a href="freelance.html">Freelance work</a></footer>
+<script src="lenis.min.js?v=34"></script>
+<script src="three.bundle.js?v=34"></script>
+<script src="scene.js?v=34"></script>
+<script src="demos.js?v=34"></script>
+<script src="main.js?v=34"></script>
 </body>
 </html>

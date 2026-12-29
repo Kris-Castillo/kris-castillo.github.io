@@ -5,8 +5,10 @@ window.CastleScene = function (canvas, cursor, phone) {
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const list = [], box = (x, y, z, w, h, d, c = W) => list.push({ p: [x, y + h / 2, z], s: [w, h, d], c });
   // Kris's own design: a square wall, corner blocks, one tall keep and a blue door
-  box(0, 0, 3.56, 1.5, 1.62, .16, BLUE);                                            // the door: the header cursor, always first
-  for (const s of [-1, 1]) { box(s * 1.75, 0, 2.65, 3.5, 2, 1.7); box(s * 2.65, 0, 0, 1.7, 2, 3.6); }  // front and side walls
+  box(0, 0, 3.02, 1.46, 1.6, .16, BLUE);                                            // the door: the header cursor, always first
+  box(0, 0, 2.65, 7, 2, 1.7);                                                       // front wall, with the doorway cut into it
+  const FRONT = list.length - 1;
+  for (const s of [-1, 1]) box(s * 2.65, 0, 0, 1.7, 2, 3.6);                         // side walls
   box(0, 0, -2.65, 7, 2, 1.7);                                                      // back wall
   for (const x of [-1, 1]) for (const z of [-1, 1]) box(x * 2.6, 2, z * 2.6, 1.8, 1.5, 1.8);  // corner blocks
   box(0, 2, 2.7, 1.5, 1.05, 1.6);                                                   // block over the door
@@ -33,14 +35,20 @@ window.CastleScene = function (canvas, cursor, phone) {
   const mesh = new T.InstancedMesh(geo, mat, N); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; S.add(mesh);
   const blue = new T.Mesh(geo, new T.MeshBasicMaterial({ color: COL[BLUE], toneMapped: false })); S.add(blue);
   const c = new T.Color(); list.forEach((b, i) => { mesh.setColorAt(i, COL[b.c]); b.d = rnd(); b.a = new T.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize(); b.push = 0; });
-  // the window: a hole cut in the keep's front, with real depth and a pane set at the back
-  const WIN = { w: .72, h: 1.15, y: .075, deep: .55 }, keepM = new T.MeshStandardMaterial({ roughness: .55 }), DARK = new T.Color('#121417'), GLOW = new T.Color('#f4f8ff');
-  keepM.onBeforeCompile = sh => {
-    sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vCut; void main() { vCut = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', `varying vec3 vCut; void main() { if (vCut.z > 1.4 && abs(vCut.x) < ${WIN.w / 2} && abs(vCut.y - ${WIN.y}) < ${WIN.h / 2}) discard;`); };
-  const keep = new T.Mesh(new T.RoundedBoxGeometry(3, 2.6, 3, 3, ROUND), keepM); keep.castShadow = keep.receiveShadow = true; S.add(keep);
-  const inner = new T.Mesh(new T.RoundedBoxGeometry(WIN.w, WIN.h, WIN.deep, 1, .0005), new T.MeshStandardMaterial({ roughness: .7, side: 1 })); inner.position.set(0, WIN.y, 1.5 - WIN.deep / 2); keep.add(inner);
-  const pane = new T.Mesh(new T.RoundedBoxGeometry(WIN.w, WIN.h, .02, 1, .0005), new T.MeshBasicMaterial({ toneMapped: false })); pane.position.set(0, WIN.y, 1.5 - WIN.deep + .02); keep.add(pane);
+  // openings: real holes cut in the front of a block, with a dark back wall set inside
+  const DARK = new T.Color('#121417'), GLOW = new T.Color('#f4f8ff'), cuts = [];
+  const carve = (i, w, h, y, deep) => {
+    const [bw, bh, bd] = list[i].s, m = new T.MeshStandardMaterial({ roughness: .55 });
+    m.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vCut; void main() { vCut = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('void main() {', `varying vec3 vCut; void main() { if (vCut.z > ${(bd / 2 - .1).toFixed(3)} && abs(vCut.x) < ${(w / 2).toFixed(3)} && abs(vCut.y - (${y.toFixed(3)})) < ${(h / 2).toFixed(3)}) discard;`); };
+    m.customProgramCacheKey = () => 'cut' + i;
+    const block = new T.Mesh(new T.RoundedBoxGeometry(bw, bh, bd, 3, ROUND), m); block.castShadow = block.receiveShadow = true; S.add(block);
+    const inner = new T.Mesh(new T.RoundedBoxGeometry(w + .03, h + .03, deep, 1, .0005), new T.MeshStandardMaterial({ roughness: .7, side: 1 })); inner.position.set(0, y, bd / 2 - deep / 2); block.add(inner);
+    const pane = new T.Mesh(new T.RoundedBoxGeometry(w, h, .02, 1, .0005), new T.MeshBasicMaterial({ toneMapped: false, color: DARK })); pane.position.set(0, y, bd / 2 - deep + .02); block.add(pane);
+    return cuts[i] = { block, inner, pane };
+  };
+  const win = carve(KEEP, .72, 1.15, .075, .55); carve(FRONT, 1.5, 1.64, -.18, .62);
 
   let vw, vh, sr; const o = new T.Object3D(), q = new T.Quaternion(), v = new T.Vector3(), v2 = new T.Vector3(), ray = new T.Raycaster(), ptr = new T.Vector2(9, 9), mid = new T.Vector3(0, 2.5, 0);
   let posed = null;
@@ -54,11 +62,13 @@ window.CastleScene = function (canvas, cursor, phone) {
     const d = vh / fit / (2 * Math.tan(cam.fov * Math.PI / 360));
     cam.aspect = vw / vh; cam.position.set(mid.x + Math.sin(az) * Math.cos(el) * d, mid.y + Math.sin(el) * d, mid.z + Math.cos(az) * Math.cos(el) * d); cam.lookAt(mid);
     cam.setViewOffset(vw, vh, vw / 2 - (sr.left + sr.width / 2), vh / 2 - (sr.top + sr.height / 2), vw, vh); cam.updateMatrixWorld();
-    mat.color.set(light ? '#dde0e5' : '#ffffff'); keepM.color.copy(COL[W]).multiply(mat.color); inner.material.color.copy(keepM.color).multiplyScalar(.8); inner.material.emissive.copy(GLOW).multiplyScalar(power * .3); pane.material.color.copy(DARK).lerp(GLOW, power); sun.intensity = 1.75 - power * (light ? .25 : .6); S.environmentIntensity = .4 - power * (light ? .04 : .1); floorM.opacity = (light ? .3 : .45) * (1 - p); ray.setFromCamera(ptr, cam);
+    mat.color.set(light ? '#dde0e5' : '#ffffff'); cuts.forEach(k => { k.block.material.color.copy(COL[W]).multiply(mat.color); k.inner.material.color.copy(k.block.material.color).multiplyScalar(.8); }); win.inner.material.emissive.copy(GLOW).multiplyScalar(power * .3); win.pane.material.color.copy(DARK).lerp(GLOW, power); sun.intensity = 1.75 - power * (light ? .25 : .6); S.environmentIntensity = .4 - power * (light ? .04 : .1); floorM.opacity = (light ? .3 : .45) * (1 - p); ray.setFromCamera(ptr, cam);
     const spread = p * p * (3 - 2 * p);
     list.forEach((b, i) => {
       let [x, y, z] = b.p; q.identity();
-      if (spread) { x += x * spread * .5; y += (y - 1) * spread * .7 + b.d * spread * 1.2; z += z * spread * .9; q.setFromAxisAngle(b.a, spread * .5); }
+      const f = i ? b : list[FRONT]; if (!i) [x, y, z] = f.p; // the door moves with its wall
+      if (spread) { x += x * spread * .5; y += (y - 1) * spread * .7 + f.d * spread * 1.2; z += z * spread * .9; q.setFromAxisAngle(f.a, spread * .5); }
+      if (!i) { v.set(b.p[0] - f.p[0], b.p[1] - f.p[1], b.p[2] - f.p[2]).applyQuaternion(q); x += v.x; y += v.y; z += v.z; }
       if (intro < 1) {
         if (i) { const g = out(clamp((intro - (y / 6 * .5 + b.d * .14)) / .3)); y += (1 - g) * (9 + b.d * 7); x += (1 - g) * b.a.x * 5; z += (1 - g) * b.a.z * 5; q.multiply(o.quaternion.setFromAxisAngle(b.a, (1 - g) * 2)); if (g <= 0) y += 60; }
         }
@@ -72,7 +82,7 @@ window.CastleScene = function (canvas, cursor, phone) {
       if (b.push > .002) { moving = true; ray.ray.closestPointToPoint(v.set(x, y, z), v2); v.sub(v2).normalize(); x += v.x * b.push * .5; y += v.y * b.push * .4; z += v.z * b.push * .5 + b.push * .3; }
       o.position.set(x, y, z); o.quaternion.copy(q); o.scale.set(...b.s); if (!i) { const g = .38 + .62 * clamp((fly - .35) / .65); o.scale.set(b.s[0] * g, b.s[1] * g, b.s[2]); }
       if (!i) { blue.position.copy(o.position); blue.quaternion.copy(q); blue.scale.copy(o.scale); const beat = calm || fly < 1 || power > .1 ? 1 : clamp(.5 + Math.sin(time * 2.6) * 1.6), on = beat; blue.material.color.copy(COL[BLUE]).multiplyScalar(.65 + .5 * on); glow.position.set(x, y, z + .9); glow.intensity = fly > 0 ? 6 * on : 0; o.scale.setScalar(.0001); }
-      if (i === KEEP) { keep.position.copy(o.position); keep.quaternion.copy(q); o.scale.setScalar(.0001); }
+      if (cuts[i]) { cuts[i].block.position.copy(o.position); cuts[i].block.quaternion.copy(q); o.scale.setScalar(.0001); }
       o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
     });
     // shadows are only redrawn while blocks are moving

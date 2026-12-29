@@ -87,10 +87,18 @@ window.Demos = (calm) => {
   });
   $('#today').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   $('#p1').onclick = () => { pick = 1; setup(); }; $('#p2').onclick = () => { pick = 2; setup(); };
-  const all = { setup, net, one, app };
+  // the next project, shown as a made-up example
+  const support = () => start('case', async wait => {
+    const t = term($('[data-demo=case] .term'), wait);
+    await t.line('=== What the customer saw ===', 'c', 200); await t.line('"My file won\'t upload. It just says something went wrong."', 'w', 1100);
+    await t.line('\n=== Recreate it ===', 'c', 300); t.put('POST ', 'y'); await t.line('/v1/files', 'w', 700); await t.line('500 Internal Server Error', 'r', 200); await t.line('request_id: 7f3a91', 'd', 900);
+    await t.line('\n=== Find it in the logs ===', 'c', 300);
+    for (const [a, b, c] of [['14:02:11', 'INFO   7f3a91  upload started', 'd'], ['14:02:11', 'INFO   7f3a91  user signed in: ok', 'd'], ['14:02:12', 'ERROR  7f3a91  storage limit reached', 'r'], ['14:02:12', 'ERROR  7f3a91  returned 500', 'r']]) { t.put(a + '  ', 'd'); await t.line(b, c, 420); }
+    await wait(500); await t.line('\n=== What was wrong ===', 'c', 300); await t.line('The account ran out of storage, but the app showed a general error instead of saying so.', 'w', 900);
+    await t.line('\n=== What I would tell them ===', 'c', 300); await t.line('"You\'re out of storage. Free up some space and the upload will work. I\'m also reporting the unclear error."', 'g', 0); t.end();
+  });
+  const all = { setup, net, one, app, case: support };
   document.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => all[b.closest('.tile').dataset.demo]());
   // home server: a network switch on top, then the drives
-  const led = (c, s) => `<i class="${c}" style="--d:${-(s * 1.7 % 7).toFixed(2)}s;--t:${(4.5 + s * .37 % 3).toFixed(2)}s"></i>`;
-  document.querySelector('.rack').innerHTML = `<div class="sw">${Array.from({ length: 12 }, (_, i) => `<b class="${i < 8 ? 'up' : ''}">${i < 8 ? led('', i * 3 + 1) : ''}</b>`).join('')}</div>` + Array.from({ length: 4 }, (_, i) => `<div>${led('', i * 5 + 2)}${led('', i * 7 + 3)}${led(i === 2 ? 'am' : '', i * 3 + 5)}<u><s style="--d:${-i * 5}s"></s></u></div>`).join('');
   return { play: n => all[n] && all[n](), stop: n => { run[n] = (run[n] || 0) + 1; } };
 };
