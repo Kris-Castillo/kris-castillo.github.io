@@ -1,5 +1,5 @@
 // The block castle (Castillo). Edit the boxes below to change its shape.
-window.CastleScene = function (canvas, cursor) {
+window.CastleScene = function (canvas, cursor, phone) {
   const T = THREE, W = 0, G = 1, D = 2, BLUE = 3, COL = ['#dfe1e4', '#8f959d', '#16181c', '#2f86f0'].map(c => new T.Color(c));
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), out = t => 1 - Math.pow(1 - t, 4);
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -17,11 +17,11 @@ window.CastleScene = function (canvas, cursor) {
   const N = list.length;
 
   let R; try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return null; }
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.setClearColor(0, 0);
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false; R.setClearColor(0, 0);
   const S = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 300);
   S.environment = new T.PMREMGenerator(R).fromScene(new T.RoomEnvironment(), .04).texture; S.environmentIntensity = .4;
   S.add(new T.HemisphereLight('#fff', '#6d7178', .5));
-  const sun = new T.DirectionalLight('#fff', 2.1); sun.position.set(9, 16, 12); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
+  const sun = new T.DirectionalLight('#fff', 2.1); sun.position.set(9, 16, 12); sun.castShadow = true; sun.shadow.mapSize.setScalar(phone ? 1024 : 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
   Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, far: 60 }); S.add(sun);
   const floorM = new T.ShadowMaterial({ opacity: .4 }), floor = new T.Mesh(new T.PlaneGeometry(200, 200), floorM); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
   const glow = new T.PointLight('#4d9bff', 0, 7, 1.6); S.add(glow);
@@ -43,11 +43,13 @@ window.CastleScene = function (canvas, cursor) {
   const pane = new T.Mesh(new T.RoundedBoxGeometry(WIN.w, WIN.h, .02, 1, .0005), new T.MeshBasicMaterial({ toneMapped: false })); pane.position.set(0, WIN.y, 1.5 - WIN.deep + .02); keep.add(pane);
 
   let vw, vh, sr; const o = new T.Object3D(), q = new T.Quaternion(), v = new T.Vector3(), v2 = new T.Vector3(), ray = new T.Raycaster(), ptr = new T.Vector2(9, 9), mid = new T.Vector3(0, 2.5, 0);
-  const resize = () => { vw = canvas.clientWidth; vh = canvas.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); R.setSize(vw, vh, false); };
+  let posed = null;
+  const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (w === vw && h === vh) return; vw = w; vh = h; R.setPixelRatio(Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75)); R.setSize(vw, vh, false); };
   // slot: the box on the page it sits in. intro 0..1 drops the blocks in. p 0..1 pulls it apart.
   // fly 0..1 moves the header cursor to the door. power 0..1 lights the castle up.
   function render({ slot, intro = 1, p = 0, fly = 1, power = 0, turn = 0 }, time, dt, calm, light) {
-    sr = slot.getBoundingClientRect();
+    // positions are measured from the canvas, which scrolls with the page on phones
+    const cr = canvas.getBoundingClientRect(), box = slot.getBoundingClientRect(); sr = { left: box.left - cr.left, top: box.top - cr.top, width: box.width, height: box.height }; let moving = false;
     const az = .42 + p * .75 * (turn || 1) + (calm ? 0 : Math.sin(time * .35) * .05), el = .36 + p * .1, wide = 10.6, fit = Math.min(sr.width / wide, sr.height / 9.4);
     const d = vh / fit / (2 * Math.tan(cam.fov * Math.PI / 360));
     cam.aspect = vw / vh; cam.position.set(mid.x + Math.sin(az) * Math.cos(el) * d, mid.y + Math.sin(el) * d, mid.z + Math.cos(az) * Math.cos(el) * d); cam.lookAt(mid);
@@ -62,17 +64,19 @@ window.CastleScene = function (canvas, cursor) {
         }
         if (!i && fly < 1) { // the header cursor flies down and lands as the door
           const r = cursor.getBoundingClientRect(), t = fly, g = t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
-          v.set((r.left + r.width / 2) / vw * 2 - 1, 1 - (r.top + r.height / 2) / vh * 2, .5).unproject(cam).sub(cam.position).normalize().multiplyScalar(d * .8).add(cam.position);
+          v.set((r.left - cr.left + r.width / 2) / vw * 2 - 1, 1 - (r.top - cr.top + r.height / 2) / vh * 2, .5).unproject(cam).sub(cam.position).normalize().multiplyScalar(d * .8).add(cam.position);
           x = v.x + (x - v.x) * g; y = v.y + (y - v.y) * g + Math.sin(g * Math.PI) * 1.2; z = v.z + (z - v.z) * g;
         }
       let want = 0; if (!calm && ptr.x < 5 && intro >= 1) { const r2 = ray.ray.distanceSqToPoint(v.set(x, y, z)); want = r2 < 2.6 ? (1 - r2 / 2.6) ** 2 : 0; }
       b.push += (want - b.push) * Math.min(1, dt * (want > b.push ? 9 : 2.6));
-      if (b.push > .002) { ray.ray.closestPointToPoint(v.set(x, y, z), v2); v.sub(v2).normalize(); x += v.x * b.push * .5; y += v.y * b.push * .4; z += v.z * b.push * .5 + b.push * .3; }
+      if (b.push > .002) { moving = true; ray.ray.closestPointToPoint(v.set(x, y, z), v2); v.sub(v2).normalize(); x += v.x * b.push * .5; y += v.y * b.push * .4; z += v.z * b.push * .5 + b.push * .3; }
       o.position.set(x, y, z); o.quaternion.copy(q); o.scale.set(...b.s); if (!i) { const g = .38 + .62 * clamp((fly - .35) / .65); o.scale.set(b.s[0] * g, b.s[1] * g, b.s[2]); }
       if (!i) { blue.position.copy(o.position); blue.quaternion.copy(q); blue.scale.copy(o.scale); const beat = calm || fly < 1 || power > .1 ? 1 : clamp(.5 + Math.sin(time * 2.6) * 1.6), on = beat; blue.material.color.copy(COL[BLUE]).multiplyScalar(.65 + .5 * on); glow.position.set(x, y, z + .9); glow.intensity = fly > 0 ? 6 * on : 0; o.scale.setScalar(.0001); }
       if (i === KEEP) { keep.position.copy(o.position); keep.quaternion.copy(q); o.scale.setScalar(.0001); }
       o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
     });
+    // shadows are only redrawn while blocks are moving
+    const pose = intro + '|' + fly + '|' + spread; if (moving || pose !== posed) { R.shadowMap.needsUpdate = true; posed = moving ? null : pose; }
     mesh.instanceMatrix.needsUpdate = true; blue.visible = fly > 0; R.render(S, cam);
   }
   resize(); return { render, resize, pointer: (x, y) => ptr.set(x, y) };

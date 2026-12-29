@@ -1,8 +1,7 @@
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  try { root.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
-  const flip = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} };
+  const flip = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('theme-choice', root.dataset.theme); } catch (e) {} };
   $('#theme').onclick = () => { // the new theme ripples out from the button
     if (calm || !document.startViewTransition) return flip();
     const r = $('#theme').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -18,19 +17,26 @@
   $$('.rise').forEach(n => io.observe(n));
   const track = $('#track'); // only the main page has the parts below
   const work = $('#work'), tiles = $$('.tile'), lis = $$('.day li'), stops = $$('.stop'), links = $$('nav a[href^="#"]'), demos = track && Demos(calm);
-  const cursor = $('.logo i'); let castle = null;
-  try { castle = track && window.THREE ? CastleScene($('#castle'), cursor) : null; } catch (e) { console.warn('3D castle:', e.message); }
+  const cursor = $('.logo i'), phone = matchMedia('(hover: none), (max-width: 820px)').matches; let castle = null, spot = null;
+  root.classList.toggle('on-phone', phone);
+  try { castle = track && window.THREE ? CastleScene($('#castle'), cursor, phone) : null; } catch (e) { console.warn('3D castle:', e.message); }
   if (track && !castle) root.classList.add('flat');
-  let vh, run = 0, at = [], tabs = [], live = null, t0 = null, prev = 0, rode = 0, onRoad = false, power = 0;
+  let vh, run = 0, at = [], tabs = [], live = null, t0 = null, prev = 0, rode = 0, onRoad = false, power = 0, lastW = 0, lastY = -1, busy = 0;
   const spots = track ? $$('#home,#projects,#work,#day,#about,.side,#roadmap,#interests,#contact') : [];
   if (track) { $('#tabs').innerHTML = tiles.map((t, i) => `<a href="#work" data-i="${i}">${t.dataset.tab}</a>`).join(''); tabs = $$('#tabs a');
     tabs.forEach((a, i) => a.onclick = e => { e.preventDefault(); goTo(topOf(work) + at[i]); });
     tiles.forEach((t, i) => t.addEventListener('focusin', () => { if (run && t.querySelector(':focus-visible')) { t.closest('.pin').scrollLeft = 0; goTo(topOf(work) + at[i]); } })); }
-  function measure() {
-    vh = innerHeight; if (!track) return;
+  // On phones the castle is part of the page, so it scrolls with it instead of chasing it
+  function park(slot) {
+    if (!phone || !castle) return; spot = slot; const r = slot.getBoundingClientRect(), y = r.top + scrollY, up = slot.id === 'slot' ? y : 140, cv = $('#castle');
+    cv.style.top = y - up + 'px'; cv.style.height = Math.round(r.height + up + 110) + 'px'; castle.resize();
+  }
+  function measure(e) {
+    if (phone && e && e.type === 'resize' && innerWidth === lastW) return; // the address bar hiding or showing
+    lastW = innerWidth; busy = 60; vh = innerHeight; if (!track) return;
     const slide = !calm && !matchMedia('(max-width:820px),(max-height:520px)').matches;
     run = slide ? track.scrollWidth - innerWidth : 0; work.style.height = slide ? run + vh + 'px' : ''; if (!slide) track.style.transform = '';
-    at = tiles.map(t => clamp(t.offsetLeft + t.offsetWidth / 2 - innerWidth / 2, 0, run)); castle && castle.resize();
+    at = tiles.map(t => clamp(t.offsetLeft + t.offsetWidth / 2 - innerWidth / 2, 0, run)); castle && castle.resize(); park(spot || $('#slot'));
   }
   function page(y) {
     if (!track) return;
@@ -55,7 +61,7 @@
   }
   function loop(ms) {
     const now = ms / 1000, dt = Math.min(.05, now - prev || .016); prev = now; lenis && lenis.raf(ms);
-    const y = scrollY; page(y);
+    const y = scrollY; if (y !== lastY) { lastY = y; busy = 60; } if (busy > 0) { busy--; page(y); }
     if (!track) return requestAnimationFrame(loop);
     const wide = innerWidth > 820, A = $('#slot'), B = $('#slot2'), ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect();
     let away = onRoad;
@@ -64,9 +70,11 @@
       const intro = calm || y > vh ? 1 : clamp((now - t0) / 3), light = root.dataset.theme === 'light', cv = $('#castle'), top = ra.bottom > -vh * .15, end = rb.top < vh * 1.05;
       cv.style.visibility = top || end ? '' : 'hidden';
       if (top) {
+        if (spot !== A) park(A);
         const p = clamp(y / (vh * .95)); away = intro > .55 && p < .9; cv.style.opacity = wide ? clamp((1 - p) * 2.4) : 1;
         castle.render({ slot: A, intro, fly: intro < 1 ? clamp((intro - .55) / .43) : 1, p: calm ? 0 : wide ? p : clamp((y - vh * .35) / vh) }, now, dt, calm, light);
       } else if (end) {
+        if (spot !== B) park(B);
         // the parts come back together as Contact scrolls in, then it powers on
         const q = calm ? 1 : clamp((vh * 1.12 - (rb.top + rb.height / 2)) / (vh * .54)), fly = clamp((q - .6) / .38);
         power += ((q > .97 ? 1 : 0) - power) * (calm ? 1 : Math.min(1, dt * 2.6)); away = away || fly > 0; cv.style.opacity = clamp(q * 5);
